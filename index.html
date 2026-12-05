@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101010"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+  <title>JukeBoxen by SK · v0.7.1</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brandmark">♫</span><div><b>JUKEBOXEN</b><small>BY SK</small></div></div><div id="connection" class="pill offline">IKKE TILSLUTTET</div></header>
+    <section id="welcome" class="welcome">
+      <div class="hero-icon">♫</div><p class="eyebrow">DIN MUSIK. DIN KØ.</p><h1>Velkommen til<br><em>Jukeboxen.</em></h1>
+      <p class="muted">Søg blandt Spotify-numre, og læg dem i kø direkte på jukeboxens iPad.</p>
+      <button id="login" class="primary">Forbind Spotify <span>→</span></button>
+      <p class="tiny">Kræver Spotify Premium. Spotify forbindes én gang på jukeboxens iPad.</p>
+    </section>
+    <section id="app" class="hidden">
+      <div class="now-card">
+        <div class="cover-wrap"><img id="now-cover" src="" alt=""><div id="cover-empty">♫</div></div>
+        <div class="now-meta"><span class="eyebrow">SPILLER NU</span><b id="now-title">Ingen afspilning endnu</b><span id="now-artist" class="muted">Forbind en Spotify-afspiller</span><div class="progress"><span id="progress"></span></div></div>
+        <button id="admin-toggle" class="icon-btn" title="Administrator">⚙</button>
+      </div>
+      <div class="section-head"><div><span class="eyebrow">FIND MUSIK</span><h2>Søg i Spotify</h2></div></div>
+      <div class="search"><span>⌕</span><input id="query" type="search" placeholder="Søg på nummer eller kunstner…" autocomplete="off"><button id="clear-search" aria-label="Ryd">×</button></div>
+      <div id="results" class="results"><div class="empty">Søg efter en kunstner, et nummer eller et album.</div></div>
+      <div class="section-head queue-head"><div><span class="eyebrow">NÆSTE PÅ LISTEN</span><h2>Afspilningskø <span id="queue-count" class="count">0</span></h2></div><button id="refresh-queue" class="text-btn">Opdater ↻</button></div>
+      <div id="queue" class="queue"><div class="empty">Køen er tom. Find et nummer ovenfor.</div></div>
+      <footer><span>♫</span> Jukeboxen by SK <span class="foot-note">Én fælles iPad · v0.7.1</span></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <div id="admin-modal" class="modal hidden"><div class="modal-card"><button id="close-admin" class="close">×</button><span class="eyebrow">BAGOM KULISSERNE</span><h2>Administrator</h2><p class="muted">Start og pause er tilgængeligt. Spring over og log ud kræver administrator-PIN.</p><label>Administrator-PIN<input id="pin" type="password" inputmode="numeric" placeholder="Indtast PIN"></label><button id="unlock-admin" class="primary full">Lås op</button><div class="admin-controls"><button id="start-queue" class="primary full">▶ START FØRSTE NUMMER</button><button id="play-pause" class="secondary">Afspil / pause</button><div class="admin-only"><p class="tiny">Spring over, tøm køen og log ud kræver administrator-PIN.</p><div id="admin-actions" class="hidden admin-actions"><button id="skip" class="secondary">Spring over</button><button id="clear-queue" type="button" class="secondary">Tøm køen</button><button id="logout" class="secondary">Log ud af Spotify</button></div></div></div><p class="tiny">PIN er kun lokal adgangskontrol i prototypen – ikke en sikkerhedsgrænse mod teknisk kyndige brugere.</p></div></div>
+  <script src="./app.js"></script>
+</body></html>
